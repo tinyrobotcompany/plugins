@@ -1,0 +1,8 @@
+{
+  "name": "tinyrobot-plugins",
+  "owner": {
+    "name": "Tiny Robot Company"
+  },
+  "description": "Tiny Robot Company plugins for Claude Code and Codex",
+  "plugins": []
+}

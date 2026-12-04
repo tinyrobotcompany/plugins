@@ -1,0 +1,7 @@
+{
+  "name": "tinyrobot-plugins",
+  "interface": {
+    "displayName": "Tiny Robot Company Plugins"
+  },
+  "plugins": []
+}
