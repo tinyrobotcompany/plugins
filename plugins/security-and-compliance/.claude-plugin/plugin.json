@@ -1,0 +1,17 @@
+{
+  "name": "security-and-compliance",
+  "version": "0.1.0",
+  "description": "Evidence-led ethical hacking, GDPR and EU AI Act assessments.",
+  "author": {
+    "name": "Tiny Robot Company"
+  },
+  "repository": "https://github.com/tinyrobotcompany/custom-skills",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "privacy",
+    "gdpr",
+    "eu-ai-act"
+  ],
+  "skills": "./skills/"
+}

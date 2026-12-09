@@ -4,5 +4,11 @@
     "name": "Tiny Robot Company"
   },
   "description": "Tiny Robot Company plugins for Claude Code and Codex",
-  "plugins": []
+  "plugins": [
+    {
+      "name": "security-and-compliance",
+      "description": "Evidence-led ethical hacking, GDPR and EU AI Act assessments.",
+      "source": "./plugins/security-and-compliance"
+    }
+  ]
 }
