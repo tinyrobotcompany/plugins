@@ -4,9 +4,9 @@ A public Git-backed marketplace for Claude Code and Codex. Source skills and plu
 
 ## Availability and installation
 
-The bootstrap catalogs are empty. Security and Compliance becomes installable after the first generated package PR merges. It bundles ethical-hacking, gdpr-compliance-review and eu-ai-act-compliance-review, with their full references. No MCP server or account connection is bundled.
+Security and Compliance 0.1.0 is listed in both marketplace catalogs. It bundles ethical-hacking, gdpr-compliance-review and eu-ai-act-compliance-review, with their full references. No MCP server or account connection is bundled.
 
-After that first publication, add this marketplace in Claude Code:
+Add this marketplace and install the plugin in Claude Code:
 
 ```text
 /plugin marketplace add tinyrobotcompany/plugins
@@ -17,9 +17,10 @@ For Codex CLI:
 
 ```sh
 codex plugin marketplace add tinyrobotcompany/plugins
+codex plugin add security-and-compliance@tinyrobot-plugins
 ```
 
-Open `/plugins`, choose security-and-compliance from tinyrobot-plugins, install it, and start a fresh session. Confirm all three skills are available. If individual copies are already enabled, choose one installation route in host settings to avoid duplicate discovery. Updates follow each client's marketplace refresh and installation behavior, not an automatic edit to the user's local skills.
+Start a fresh session after installation. Confirm all three skills are available. If individual copies are already enabled, choose one installation route in host settings to avoid duplicate discovery. Updates follow each client's marketplace refresh and installation behavior, not an automatic edit to the user's local skills.
 
 These are repository-marketplace installation instructions, not a claim of listing in either vendor's official directory. Format and installation references: [OpenAI packaging](https://developers.openai.com/plugins/build/plugins), [Codex developer commands](https://learn.chatgpt.com/docs/developer-commands), [Claude marketplaces](https://code.claude.com/docs/en/plugin-marketplaces).
 
@@ -27,7 +28,7 @@ These are repository-marketplace installation instructions, not a claim of listi
 
 Change skill content in custom-skills, bump the plugin version and add a changeset there. On approved main merges, its publisher waits for exact-commit CI and security and opens a distribution PR here. Simon separately approves every merge. Do not edit generated skill files here. A provenance.json in each published package records its source repository ID, full commit SHA and SHA-256 digest; validation rejects mismatched content, incomplete skills, host-manifest disagreement, unsafe catalog paths and same-version edits.
 
-[Publishing operations](docs/plugin-publishing.md) documents one-time credentials, activation and failures. [ADR 0001](docs/adr/0001-plugin-marketplace-delivery.md) records the source/distribution boundary. Main enforcement and live automated transfer remain pending until the bootstrap merges and required credentials are configured.
+[Publishing operations](docs/plugin-publishing.md) documents one-time credentials, activation and failures. [ADR 0001](docs/adr/0001-plugin-marketplace-delivery.md) records the source/distribution boundary. The initial package was generated from validated custom-skills main using its packaging scripts. Automatic transfer still needs a successful publisher run; initial runs stopped when later merges superseded their source commits.
 
 ## Repository checks and releases
 
