@@ -5,8 +5,14 @@ node scripts/repository-checks.mjs workflows
 scanner=$(node scripts/security-tools.mjs)
 "$scanner" git --redact --log-opts=--all .
 mkdir -p .artifacts
-git diff --cached --no-ext-diff > .artifacts/staged-security.diff
-"$scanner" stdin --redact < .artifacts/staged-security.diff
+umask 077
+scan_diff=$(mktemp "$PWD/.artifacts/staged-security.XXXXXX")
+trap 'rm -f "$scan_diff"' EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+git diff --cached --no-ext-diff > "$scan_diff"
+"$scanner" stdin --redact < "$scan_diff"
 if [ -f package-lock.json ]; then
     npm audit --audit-level=high
 else
