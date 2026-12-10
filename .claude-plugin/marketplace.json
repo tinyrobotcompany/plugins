@@ -24,6 +24,11 @@
       "name": "engineering-delivery",
       "description": "Branch discipline, reviews, repository setup, GitHub operations and incident diagnosis.",
       "source": "./plugins/engineering-delivery"
+    },
+    {
+      "name": "software-architecture",
+      "description": "Architecture patterns, domain modeling, APIs, quality attributes and decision records.",
+      "source": "./plugins/software-architecture"
     }
   ]
 }
