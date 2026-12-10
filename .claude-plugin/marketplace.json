@@ -19,6 +19,11 @@
       "name": "azure-architecture-and-assurance",
       "description": "Azure platform, landing zone, networking and MCP foundation skills.",
       "source": "./plugins/azure-architecture-and-assurance"
+    },
+    {
+      "name": "engineering-delivery",
+      "description": "Branch discipline, reviews, repository setup, GitHub operations and incident diagnosis.",
+      "source": "./plugins/engineering-delivery"
     }
   ]
 }
