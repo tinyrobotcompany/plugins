@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {validatePackage,validateVersionChange,validateCatalogs} from '../plugin-validation.mjs';
 const json=value=>JSON.stringify(value,null,2)+'\n';
 function fixture(){
  const manifest={name:'security-and-compliance',version:'0.1.0',description:'Review skills'};
  const files={'plugin.json':json(manifest),'.claude-plugin/plugin.json':json({...manifest,skills:'./skills/'}),'.codex-plugin/plugin.json':json({...manifest,skills:'./skills/'}),'README.md':'Read me','LICENSE':'MIT'};
- for(const name of ['ethical-hacking','eu-ai-act-compliance-review','gdpr-compliance-review'])files[`skills/${name}/SKILL.md`]=`---\nname: ${name}\n---\n# Skill`;
+ const inventory=JSON.parse(readFileSync(new URL('./fixtures/plugin-content.json',import.meta.url),'utf8'));
+ for(const path of inventory['security-and-compliance'])files[path]='# Skill content';
  const hash=createHash('sha256').update(json(Object.fromEntries(Object.entries(files).sort(([a],[b])=>a.localeCompare(b))))).digest('hex');
  return {...files,'provenance.json':json({sourceRepository:'tinyrobotcompany/custom-skills',sourceRepositoryId:1205062519,sourceCommit:'a'.repeat(40),contentSha256:hash})};
 }
