@@ -17,7 +17,7 @@
     },
     {
       "name": "azure-architecture-and-assurance",
-      "description": "Azure platform, landing zone, networking and MCP foundation skills.",
+      "description": "Azure architecture, landing zones, networking, MCP, security, Well-Architected and assurance skills.",
       "source": "./plugins/azure-architecture-and-assurance"
     },
     {
