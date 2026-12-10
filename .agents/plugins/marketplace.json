@@ -29,6 +29,19 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "azure-architecture-and-assurance",
+      "description": "Azure platform, landing zone, networking and MCP foundation skills.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/azure-architecture-and-assurance"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

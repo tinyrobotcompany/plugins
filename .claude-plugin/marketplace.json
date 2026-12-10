@@ -14,6 +14,11 @@
       "name": "agent-development-and-mcp",
       "description": "Microsoft Agent Framework design and MCP integration and operations.",
       "source": "./plugins/agent-development-and-mcp"
+    },
+    {
+      "name": "azure-architecture-and-assurance",
+      "description": "Azure platform, landing zone, networking and MCP foundation skills.",
+      "source": "./plugins/azure-architecture-and-assurance"
     }
   ]
 }
