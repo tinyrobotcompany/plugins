@@ -2,7 +2,9 @@
 
 The canonical [publisher runbook](https://github.com/tinyrobotcompany/custom-skills/blob/main/docs/plugin-publishing.md) lives with the source pipeline. It becomes available when the source publishing PR merges.
 
-Activation order: Simon approves the marketplace bootstrap merge; configure OPENAI_API_KEY and REPO_ADMIN_TOKEN here, plus the scoped publisher App credentials in custom-skills; Simon approves the source PR merge; source CI/security success then creates an update PR here. Simon separately approves that package PR. The initial catalogs intentionally contain no unreleased package.
+Activation order: Simon approves the marketplace bootstrap merge; configure OPENAI_API_KEY and REPO_ADMIN_TOKEN here, plus the scoped publisher App credentials in custom-skills; enable **Allow auto-merge** in this repository's Settings → General → Pull Requests; Simon approves the source PR merge; source CI/security success then creates a generated publication PR here and requests squash auto-merge. All required checks must pass before it merges.
+
+Simon's explicit exception, confirmed on 2026-12-10, authorizes auto-merge only for generated publication PRs. Source PRs and other PRs still require individual approval. The repository setting permits auto-merge; the publisher enables it on the verified generated PR head. No required check, strict main protection or review is bypassed. A failing check leaves the PR open. If all checks have already passed, the publisher can merge the verified head directly under the same exception.
 
 This repository needs no publisher private key. The App is installed on plugins only, with Contents write and Pull requests write. Source Actions uses PLUGIN_PUBLISH_CLIENT_ID and PLUGIN_PUBLISH_APP_PRIVATE_KEY. REPO_ADMIN_TOKEN needs repository Administration write for the strict main ruleset; OPENAI_API_KEY supports the single trusted-base Codex Review. Never put credential values in issues, logs or files.
 
