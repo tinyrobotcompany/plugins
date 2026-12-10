@@ -1,7 +1,7 @@
 {
   "name": "azure-architecture-and-assurance",
-  "version": "0.1.0",
-  "description": "Azure platform, landing zone, networking and MCP foundation skills.",
+  "version": "0.2.1",
+  "description": "Azure architecture, landing zones, networking, MCP, security, Well-Architected and assurance skills.",
   "author": {
     "name": "Tiny Robot Company"
   },
