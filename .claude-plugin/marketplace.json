@@ -22,7 +22,7 @@
     },
     {
       "name": "engineering-delivery",
-      "description": "Branch discipline, reviews, repository setup, GitHub operations and incident diagnosis.",
+      "description": "Branch discipline, clean code, TDD, reviews, repository setup, GitHub operations and incident diagnosis.",
       "source": "./plugins/engineering-delivery"
     },
     {
