@@ -9,6 +9,11 @@
       "name": "security-and-compliance",
       "description": "Evidence-led ethical hacking, GDPR and EU AI Act assessments.",
       "source": "./plugins/security-and-compliance"
+    },
+    {
+      "name": "agent-development-and-mcp",
+      "description": "Microsoft Agent Framework design and MCP integration and operations.",
+      "source": "./plugins/agent-development-and-mcp"
     }
   ]
 }
