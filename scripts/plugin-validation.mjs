@@ -13,6 +13,7 @@ function requiredPaths(name,release){
  if(name==='azure-architecture-and-assurance'&&/^0\.1\./.test(release)){
   skills=skills.filter(skill=>!['azure-security-best-practices','azure-well-architected-framework','assurance-engineering'].includes(skill));
  }
+ if(name==='engineering-delivery'&&/^0\.1\./.test(release))skills=skills.filter(skill=>!['clean-code','test-driven-development'].includes(skill));
  return [...packageMetadata,...skills.flatMap(skill=>contentContract.assets[skill].map(path=>`skills/${skill}/${path}`))];
 }
 const json=value=>JSON.stringify(value,null,2)+'\n';

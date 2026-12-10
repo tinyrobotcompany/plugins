@@ -58,3 +58,12 @@ test('Azure foundation release is complete for its scope; later releases require
  }
  assert.throws(()=>validatePackage(seal(files)),/Missing package input/);
 });
+test('Engineering Delivery adds clean-code and TDD at 0.2.0, not in the foundation release',()=>{
+ const files=fixture('engineering-delivery','0.1.0');
+ for(const path of Object.keys(files))if(['clean-code','test-driven-development'].some(skill=>path.startsWith(`skills/${skill}/`)))delete files[path];
+ validatePackage(seal(files));
+ for(const path of ['plugin.json','.claude-plugin/plugin.json','.codex-plugin/plugin.json']){
+  const manifest=JSON.parse(files[path]);manifest.version='0.2.0';files[path]=json(manifest);
+ }
+ assert.throws(()=>validatePackage(seal(files)),/Missing package input/);
+});
