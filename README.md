@@ -6,6 +6,8 @@ A public Git-backed marketplace for Claude Code and Codex. Source skills and plu
 
 Security and Compliance 0.1.0 is listed in both marketplace catalogs. It bundles ethical-hacking, gdpr-compliance-review and eu-ai-act-compliance-review, with their full references. No MCP server or account connection is bundled.
 
+The validator also supports the planned Azure Architecture and Assurance, Software Architecture, Engineering Delivery, and Agent Development and MCP bundles. They are not yet published. Their complete skill membership and staged Azure release are documented in [publishing operations](docs/plugin-publishing.md#bundle-content-contracts); installation becomes available when their generated packages reach the catalogs.
+
 Add this marketplace and install the plugin in Claude Code:
 
 ```text

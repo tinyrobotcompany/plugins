@@ -3,7 +3,18 @@ import {readFileSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
-const skillNames=['ethical-hacking','eu-ai-act-compliance-review','gdpr-compliance-review'];
+const contentContract=JSON.parse(readFileSync(new URL('./plugin-content.json',import.meta.url),'utf8'));
+const packageMetadata=['plugin.json','.claude-plugin/plugin.json','.codex-plugin/plugin.json','README.md','LICENSE'];
+function requiredPaths(name,release){
+ if(!Object.hasOwn(contentContract.bundles,name))throw Error('Unexpected plugin identity');
+ let skills=contentContract.bundles[name];
+ // Publish Azure in two coherent versions to keep each full PR diff below the review limit.
+ // Every 0.1.x release contains the four foundation skills; 0.2.0 onward adds assurance.
+ if(name==='azure-architecture-and-assurance'&&/^0\.1\./.test(release)){
+  skills=skills.filter(skill=>!['azure-security-best-practices','azure-well-architected-framework','assurance-engineering'].includes(skill));
+ }
+ return [...packageMetadata,...skills.flatMap(skill=>contentContract.assets[skill].map(path=>`skills/${skill}/${path}`))];
+}
 const json=value=>JSON.stringify(value,null,2)+'\n';
 const digest=files=>createHash('sha256').update(json(Object.fromEntries(Object.entries(files).sort(([a],[b])=>a.localeCompare(b))))).digest('hex');
 function version(value){
@@ -17,15 +28,18 @@ export function validateVersionChange(previous,next,changed){
  if(difference>=0&&after[difference]<before[difference])throw Error('Plugin version cannot decrease');
  if(changed&&difference<0)throw Error('Changed plugin content requires a greater version');
 }
-export function validatePackage(files){
+export function validatePackage(files,expectedName){
  const manifest=JSON.parse(files['plugin.json']);
- if(manifest.name!=='security-and-compliance')throw Error('Unexpected plugin identity');
+ if(expectedName!==undefined&&manifest.name!==expectedName)throw Error('Plugin identity does not match its directory');
  version(manifest.version);
+ const required=requiredPaths(manifest.name,manifest.version);
+ const allowed=new Set([...required,'provenance.json']);
+ for(const path of Object.keys(files))if(!allowed.has(path))throw Error(`Unmanaged package path: ${path}`);
+ for(const path of required)if(!files[path]?.trim())throw Error(`Missing package input: ${path}`);
  for(const host of ['claude','codex']){
   const native=JSON.parse(files[`.${host}-plugin/plugin.json`]);
-  if(native.name!==manifest.name||native.version!==manifest.version||native.skills!=='./skills/')throw Error('Native manifest mismatch');
+  if(native.name!==manifest.name||native.version!==manifest.version||native.description!==manifest.description||native.skills!=='./skills/')throw Error('Native manifest mismatch');
  }
- for(const path of ['README.md','LICENSE',...skillNames.map(name=>`skills/${name}/SKILL.md`)])if(!files[path]?.trim())throw Error(`Missing package input: ${path}`);
  const {['provenance.json']:raw,...content}=files;
  const provenance=JSON.parse(raw);
  if(provenance.sourceRepository!=='tinyrobotcompany/custom-skills'||provenance.sourceRepositoryId!==1205062519||!/^[a-f0-9]{40}$/.test(provenance.sourceCommit))throw Error('Invalid source provenance');
@@ -58,7 +72,7 @@ export function validateMarketplace(root='.',baseSha){
  if(baseSha&&!/^[a-f0-9]{40}$/.test(baseSha))throw Error('Invalid base SHA');
  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
  for(const name of names){
-  const files=readFiles(join(root,'plugins',name));validatePackage(files);
+  const files=readFiles(join(root,'plugins',name));validatePackage(files,name);
   if(!baseSha)continue;
   const paths=git('ls-tree','-r','--name-only',baseSha,'--',`plugins/${name}/`).split('\n').filter(Boolean);
   if(!paths.length)continue;
