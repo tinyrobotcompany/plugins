@@ -1,6 +1,6 @@
 {
   "name": "engineering-delivery",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Branch discipline, clean code, TDD, reviews, repository setup, GitHub operations and incident diagnosis.",
   "author": {
     "name": "Tiny Robot Company"
